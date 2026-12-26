@@ -1,0 +1,35 @@
+:root { --ink:#2b2430; --paper:#fff8ea; --red:#d9453d; font-family: ui-rounded, "SF Pro Rounded", "Hiragino Maru Gothic ProN", "Nunito", "Arial Rounded MT Bold", system-ui, sans-serif; }
+* { box-sizing: border-box; }
+html, body { margin:0; height:100%; overflow:hidden; background:#1d2430; color:var(--ink); user-select:none; -webkit-user-select:none; touch-action:none; }
+#stage { position:fixed; inset:0; width:100%; height:100%; display:block; }
+#bubbles { position:fixed; inset:0; pointer-events:none; overflow:hidden; }
+.bub { position:absolute; left:0; top:0; will-change:transform; }
+.bub > div { transform:translate(-50%,-100%); background:var(--paper); border:.18rem solid var(--ink); border-radius:1.1rem; padding:.12rem .4rem; font-size:clamp(1.05rem,2.3vw,1.9rem); line-height:1.25; animation:pop .28s cubic-bezier(.3,1.7,.5,1); position:relative; white-space:nowrap; }
+.bub > div::after { content:""; position:absolute; left:50%; bottom:-.45rem; width:.6rem; height:.6rem; background:var(--paper); border:solid var(--ink); border-width:0 .18rem .18rem 0; transform:translateX(-50%) rotate(45deg); }
+.bub.say { z-index:5; }
+.bub.say > div { font-weight:800; font-size:clamp(1rem,1.9vw,1.6rem); padding:.35rem .8rem; }
+@keyframes pop { from { transform:translate(-50%,-80%) scale(.2); } }
+#clock { position:fixed; left:max(1.1rem,env(safe-area-inset-left)); top:1rem; background:var(--paper); border:.18rem solid var(--ink); border-radius:.9rem; padding:.3rem .8rem; font-size:clamp(.85rem,1.4vw,1.15rem); display:flex; gap:.6rem; align-items:baseline; }
+#clock b { font-weight:900; } #clock span { font-variant-numeric:tabular-nums; }
+#news { position:fixed; top:1rem; left:50%; transform:translate(-50%,-400%); background:var(--red); color:#fff; border:.18rem solid var(--ink); border-radius:.9rem; padding:.4rem 1.1rem; font-weight:900; font-size:clamp(1rem,2vw,1.6rem); transition:transform .45s cubic-bezier(.3,1.4,.5,1); text-align:center; max-width:56vw; }
+#news.on { transform:translate(-50%,0); }
+#news small { display:block; font-weight:700; font-size:.65em; opacity:.95; }
+#caption { position:fixed; bottom:1.2rem; left:50%; transform:translateX(-50%); background:rgba(43,36,48,.86); color:#fff; border-radius:.8rem; padding:.35rem 1rem; font-weight:700; font-size:clamp(.95rem,1.8vw,1.4rem); opacity:0; transition:opacity .4s; white-space:nowrap; }
+#caption.on { opacity:1; }
+#card { position:fixed; inset:0; display:grid; place-items:center; opacity:0; transition:opacity .9s; pointer-events:none; text-align:center; }
+#card.on { opacity:1; }
+#card.title { background:#1d2430; color:var(--paper); }
+#card h1 { font-size:clamp(2.4rem,7vw,6rem); margin:0; font-weight:900; line-height:1; }
+#card h2 { font-size:clamp(1.1rem,2.6vw,2.1rem); margin:.7rem 0 0; font-weight:700; color:#f3b95f; }
+#card.receipt { place-items:center end; padding-right:7vw; }
+.receipt > div { background:#fffdf6; border:.18rem solid var(--ink); padding:1.2rem 1.5rem; min-width:17rem; max-width:23rem; text-align:left; transform:rotate(1.5deg); font-size:clamp(1rem,1.6vw,1.3rem); border-radius:.3rem; }
+.receipt h3 { margin:0 0 .5rem; font-size:1.3em; } .receipt p { margin:.25rem 0; display:flex; justify-content:space-between; gap:1.4rem; }
+.receipt hr { border:0; border-top:.15rem dashed #b9ad9a; } .receipt .total { font-weight:900; font-size:1.15em; }
+#buttons { position:fixed; right:1rem; bottom:1rem; display:none; align-items:center; gap:.6rem; }
+.testing #buttons { display:flex; }
+#buttons button { width:3.6rem; height:3.6rem; border-radius:50%; border:.18rem solid var(--ink); font-size:1.7rem; background:#7fc6a4; cursor:pointer; }
+#buttons #bad { background:#8d86b8; } #buttons button:active { transform:scale(.9); }
+#luck { width:7rem; height:.9rem; background:var(--paper); border:.18rem solid var(--ink); border-radius:1rem; position:relative; overflow:hidden; }
+#luck i { position:absolute; top:0; bottom:0; transition:all .25s; }
+#debug { position:fixed; left:1rem; top:4rem; margin:0; font:12px/1.45 ui-monospace,monospace; background:rgba(20,18,25,.85); color:#e9e4d8; padding:.7rem; border-radius:.5rem; display:none; max-height:80vh; overflow:hidden; }
+#debug.on { display:block; }
